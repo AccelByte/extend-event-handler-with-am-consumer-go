@@ -85,6 +85,10 @@ RUN chmod +x proto.sh && \
 # ----------------------------------------
 FROM --platform=$BUILDPLATFORM golang:1.24 AS builder
 
+# The golang image sets GOTOOLCHAIN=local, which fails the build when go.mod needs a
+# newer Go than the image has (a dependency update can raise it). auto downloads that Go.
+ENV GOTOOLCHAIN=auto
+
 ARG TARGETOS
 ARG TARGETARCH
 
